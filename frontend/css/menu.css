@@ -1,0 +1,176 @@
+/* =========================
+   WARNA TEMA
+========================= */
+:root {
+  --theme-color: #dc3545; /* merah utama */
+  --theme-color-dark: #a71d2a; /* merah gelap untuk active */
+  --theme-bg: #f8f9fa; /* background netral */
+  --text-muted: #6c757d;
+}
+
+/* =========================
+   GRID & CARD UTAMA
+========================= */
+
+/* Grid menu */
+#menu-grid {
+  margin-top: 20px;
+}
+
+/* Card */
+.card.h-100 {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  background-color: #fff;
+}
+
+.card.h-100:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Gambar card */
+.card-img-top {
+  object-fit: contain;
+  width: 100%;
+  height: 180px;
+  background-color: var(--theme-bg);
+}
+
+/* Card body */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* dorong footer ke bawah */
+  flex: 1;
+  padding: 1rem;
+}
+
+/* Nama menu */
+.card-title {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 600;
+  min-height: 3rem; /* semua judul sama tinggi */
+  margin-bottom: 0.5rem;
+  color: var(--theme-color);
+}
+
+/* Stok */
+.card-text {
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+/* Footer: harga + tombol */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+/* Tombol */
+.btn-outline-primary {
+  font-size: 1rem;
+  color: var(--theme-color);
+  border-color: var(--theme-color);
+  padding: 0.35rem 0.75rem;
+  transition: all 0.2s;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--theme-color);
+  color: #fff;
+  border-color: var(--theme-color);
+}
+
+.btn-outline-primary:active {
+  background-color: var(--theme-color-dark);
+  border-color: var(--theme-color-dark);
+  color: #fff;
+}
+
+.btn-outline-primary:focus {
+  outline: none;
+  box-shadow: none; /* merah tema */
+}
+
+/* Tombol disabled */
+.btn-outline-primary:disabled {
+  color: #adb5bd;
+  border-color: #adb5bd;
+  cursor: not-allowed;
+}
+
+/* =========================
+   MODAL KERANJANG
+========================= */
+
+#cart-items .list-group-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#cart-items .list-group-item div {
+  display: flex;
+  flex-direction: column;
+}
+
+#cart-items .btn {
+  font-size: 0.8rem;
+}
+
+/* =========================
+   HEADER / NAV
+========================= */
+
+header.bg-danger {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--theme-color);
+}
+
+header h1.h5 {
+  font-weight: 600;
+  margin: 0;
+  color: #fff;
+}
+
+/* =========================
+   BADGE KERANJANG
+========================= */
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 0.75rem;
+  background-color: var(--theme-color-dark);
+  color: #fff;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .card-img-top {
+    height: 150px;
+  }
+}
+
+@media (max-width: 576px) {
+  .card-img-top {
+    height: 130px;
+  }
+}

@@ -1,0 +1,184 @@
+/* =============================
+   Reset dan Dasar Layout
+============================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+/* =============================
+   Header
+============================= */
+header {
+  background-color: #dc3545;
+  color: #fff;
+  padding: 1rem 2rem;
+  width: 100vw;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+header nav a {
+  font-size: 1.5rem;
+  color: #fff;
+  text-decoration: none;
+  margin-left: 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+header nav a:hover {
+  background-color: #fff;
+  color: #dc3545;
+}
+
+/* =============================
+   Hero Section
+============================= */
+.hero-section {
+  position: relative;
+  height: 70vh;
+  width: 100vw;
+  background: url("../img/bg.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content h2 {
+  font-size: 5rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 2.5vw;
+}
+
+.hero-content p {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1vw;
+}
+
+.hero-content .btn {
+  background-color: #dc3545;
+  color: #fff;
+  text-decoration: none;
+  font-size: 2rem;
+  padding: 0.8rem 1.8rem;
+  border-radius: 40px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.hero-content .btn:hover {
+  background-color: #b71c1c;
+}
+
+/* =============================
+   Food Marquee
+============================= */
+.food-marquee {
+  width: 100vw;
+  overflow: hidden;
+  background-color: #fff;
+  padding: 2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.marquee-row {
+  display: flex;
+  gap: 4rem;
+  animation: scroll 25s linear infinite;
+}
+
+.food-marquee img {
+  height: 170px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.food-marquee img:hover {
+  transform: scale(1.1);
+}
+
+/* Animasi marquee */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* =============================
+   Footer
+============================= */
+footer {
+  background-color: #f1f1f1;
+  text-align: center;
+  padding: 2rem 0;
+  font-size: 1.2rem;
+  color: #555;
+  width: 100vw;
+}
+
+/* =============================
+   Responsif
+============================= */
+@media (max-width: 768px) {
+  .hero-section {
+    height: 55vh;
+  }
+
+  .hero-content h2 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .food-marquee img {
+    height: 60px;
+  }
+
+  .marquee-row {
+    gap: 2rem;
+  }
+}
