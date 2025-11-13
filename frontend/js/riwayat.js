@@ -1,6 +1,6 @@
 async function loadOrders() {
   try {
-    const res = await fetch("../../backend/api/riwayat_api.php", {
+    const res = await fetch("../backend/api/riwayat_api.php", {
       credentials: "same-origin",
     });
     const data = await res.json();

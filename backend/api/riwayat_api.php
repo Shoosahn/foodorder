@@ -1,4 +1,8 @@
 <?php
+// --- Perbaikan: matikan warning/notices supaya tidak mengganggu JSON ---
+error_reporting(0);
+ini_set('display_errors', 0);
+
 header('Content-Type: application/json; charset=utf-8');
 session_start();
 
@@ -11,9 +15,11 @@ if (empty($_SESSION['user_id'])) {
 
 $userId = $_SESSION['user_id'] ?? null;
 
+// --- Pastikan path ke config.php benar ---
 require_once __DIR__ . '/../database/config.php';
 
 try {
+    // --- Pastikan Database::getInstance()->getConnection() mengembalikan PDO ---
     $pdo = Database::getInstance()->getConnection();
 
     // Ambil semua pesanan user yang login, urut dari terbaru
@@ -21,8 +27,15 @@ try {
     $stmt->execute([$userId]);
     $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    echo json_encode(['status'=>'ok','orders'=>$orders]);
+    // --- Selalu encode array kosong jika tidak ada data ---
+    echo json_encode([
+        'status' => 'ok',
+        'orders' => $orders ?: []
+    ]);
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['status'=>'error','message'=>$e->getMessage()]);
+    echo json_encode([
+        'status' => 'error',
+        'message' => 'Terjadi kesalahan server'
+    ]);
 }

@@ -67,9 +67,10 @@ $username = $_SESSION['username'] ?? null;
 <script src="js/menu.js"></script>
 <script>
   document.getElementById('view-history').addEventListener('click', function() {
-    window.location.href = 'riwayat.php';
+    window.location.href = '../frontend/riwayat.php';
   });
 </script>
 <script src="js/logout.js"></script>
+<script scr="js/riwayat.js"></script>
 </body>
 </html>
